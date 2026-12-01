@@ -3,127 +3,167 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AlbanskMat</title>
-<meta name="description" content="Veckans matdeals från ICA, Hemköp och Lidl – mest protein per krona och bästa rabatterna.">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛒</text></svg>">
+<title>Matjakt för Albanobor</title>
+<meta name="description" content="Mest protein per krona i Stockholm – ICA, Hemköp, Lidl och proteinpulver från de stora nätbutikerna. Uppdateras varje morgon.">
+<meta name="theme-color" content="#f6f4ef" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f0f0f" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%23d5241c'/><path d='M8 23V9h3.2l4.8 7.4L20.8 9H24v14h-3.3v-8.4L16 21.6l-4.7-7V23z' fill='white'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
   :root {
-    --bg: #f5f2ec; --kort: #ffffff; --text: #1c1c1e; --mjuk: #6e6e73; --svag: #a1a1a6;
-    --linje: #ece8e1; --gron: #1f8a4c; --gronljus: #e5f3ea; --vego: #4f9a2a;
-    --ica: #e3000b; --hemkop: #ee7203; --lidl: #0050aa; --varning: #b35c00;
+    --bg: #f6f4ef; --kort: #ffffff; --text: #141414; --mjuk: #66645f; --svag: #a09d96;
+    --linje: #e7e3db; --hover: #f1eee7; --accent: #d5241c; --gron: #157a42; --gronljus: #e4f2e8; --vego: #157a42;
+    --ica: #e3000b; --hemkop: #ee7203; --lidl: #0050aa; --varning: #a35400;
+    --sans: "Geist", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    --mono: "Geist Mono", ui-monospace, "SF Mono", Menlo, monospace;
   }
   @media (prefers-color-scheme: dark) {
-    :root { --bg: #111113; --kort: #1c1c1f; --text: #f2f2f4; --mjuk: #a1a1a8; --svag: #6c6c72;
-            --linje: #2a2a2e; --gronljus: #173323; --gron: #3fbf74; --vego: #7cc653; }
+    :root { --bg: #0f0f0f; --kort: #171717; --text: #f2f1ee; --mjuk: #a19f99; --svag: #67655f;
+            --linje: #262624; --hover: #1e1e1d; --accent: #ff4a3d; --gron: #4cc97e; --gronljus: #15301f; --vego: #4cc97e; }
   }
   * { box-sizing: border-box; }
-  html, body { margin: 0; background: var(--bg); color: var(--text);
-    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", sans-serif;
-    -webkit-font-smoothing: antialiased; }
-  .wrap { max-width: 760px; margin: 0 auto; padding: 0 16px 48px; }
-  header { padding: 22px 0 6px; display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; }
-  h1 { margin: 0; font-size: 28px; letter-spacing: -0.4px; }
-  .uppd { color: var(--mjuk); font-size: 13px; margin-top: 3px; }
-  select { font: inherit; font-size: 14px; padding: 7px 10px; border-radius: 10px;
-    border: 1px solid var(--linje); background: var(--kort); color: var(--text); }
-  .flikar { position: sticky; top: 0; z-index: 5; background: var(--bg); padding: 10px 0 10px; }
-  .seg { display: flex; background: var(--linje); border-radius: 12px; padding: 3px; }
-  .seg button { flex: 1; border: 0; background: transparent; color: var(--mjuk); font: inherit;
-    font-weight: 600; font-size: 15px; padding: 9px 6px; border-radius: 9px; cursor: pointer; }
-  .seg button.aktiv { background: var(--kort); color: var(--text); box-shadow: 0 1px 3px rgba(0,0,0,.12); }
-  .seg.liten button { font-size: 13px; padding: 7px 6px; }
-  h2 { font-size: 20px; margin: 22px 0 4px; letter-spacing: -0.2px; }
-  .forkl { color: var(--mjuk); font-size: 13px; margin: 0 0 10px; }
-  .lista { background: var(--kort); border-radius: 16px; overflow: hidden; }
-  .rad { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-bottom: 1px solid var(--linje); }
+  html, body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--sans);
+    -webkit-font-smoothing: antialiased; font-feature-settings: "ss01"; }
+  .wrap { max-width: 780px; margin: 0 auto; padding: 0 16px 56px; }
+
+  /* Huvud */
+  header { padding: 28px 0 14px; display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+  .marke { display: flex; align-items: center; gap: 12px; }
+  .logo { width: 38px; height: 38px; flex: none; }
+  h1 { margin: 0; font-size: 26px; font-weight: 700; letter-spacing: -0.035em; line-height: 1; }
+  h1 span { color: var(--mjuk); font-weight: 500; }
+  .uppd { color: var(--mjuk); font-size: 12.5px; margin-top: 6px; font-family: var(--mono); letter-spacing: -0.01em; }
+  select { font: inherit; font-size: 13.5px; padding: 7px 28px 7px 10px; border-radius: 8px; appearance: none;
+    border: 1px solid var(--linje); color: var(--text); cursor: pointer;
+    background: var(--kort) url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='10' height='6'><path d='M1 1l4 4 4-4' stroke='%2366645f' fill='none' stroke-width='1.5'/></svg>") no-repeat right 10px center; }
+
+  /* Flikar: understrykning, ingen knappgrupp */
+  .flikar { position: sticky; top: 0; z-index: 5; background: var(--bg); border-bottom: 1px solid var(--linje); margin: 0 -16px; padding: 0 16px; }
+  .seg[role=tablist] { display: flex; gap: 22px; overflow-x: auto; scrollbar-width: none; }
+  .seg[role=tablist]::-webkit-scrollbar { display: none; }
+  .seg[role=tablist] button { flex: none; border: 0; background: none; color: var(--mjuk); font: inherit; font-size: 15px;
+    font-weight: 500; padding: 14px 0 12px; cursor: pointer; border-bottom: 2px solid transparent; margin-bottom: -1px; white-space: nowrap; }
+  .seg[role=tablist] button:hover { color: var(--text); }
+  .seg[role=tablist] button.aktiv { color: var(--text); font-weight: 600; border-bottom-color: var(--accent); }
+  .ny { font-family: var(--mono); font-size: 9.5px; font-weight: 600; color: var(--accent); vertical-align: 6px; margin-left: 3px; letter-spacing: .04em; }
+
+  /* Underval: små brickor */
+  .seg.liten { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 18px; }
+  .seg.liten button, .kedjor button { font: inherit; font-size: 13px; font-weight: 500; padding: 6px 12px; border-radius: 999px;
+    border: 1px solid var(--linje); background: var(--kort); color: var(--text); cursor: pointer; }
+  .seg.liten button:hover, .kedjor button:hover { border-color: var(--svag); }
+  .seg.liten button.aktiv, .kedjor button.aktiv { background: var(--text); color: var(--bg); border-color: var(--text); }
+  .kedjor { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px; }
+  .kedjor button { font-size: 12.5px; padding: 5px 10px; display: inline-flex; align-items: center; gap: 6px; }
+  .kedjor button.av { color: var(--svag); text-decoration: line-through; }
+
+  h2 { font-size: 21px; font-weight: 650; margin: 26px 0 4px; letter-spacing: -0.025em; }
+  .forkl { color: var(--mjuk); font-size: 13.5px; line-height: 1.5; margin: 0 0 14px; max-width: 62ch; }
+
+  /* Listor */
+  .lista { background: var(--kort); border: 1px solid var(--linje); border-radius: 14px; overflow: hidden; }
+  .rad { display: flex; align-items: flex-start; gap: 14px; padding: 13px 16px; border-bottom: 1px solid var(--linje);
+    color: inherit; text-decoration: none; }
   .rad:last-child { border-bottom: 0; }
-  .kryss { display: inline-flex; align-items: center; gap: 8px; margin-top: 10px; font-size: 14px; font-weight: 600;
-    color: var(--text); cursor: pointer; user-select: none; }
-  .kryssrad { display: flex; flex-wrap: wrap; gap: 0 14px; }
-  .kryssrad .kryss { font-size: 13px; gap: 6px; }
-  .kryss input { width: 18px; height: 18px; accent-color: var(--gron); margin: 0; }
   .rad.klickbar { cursor: pointer; }
-  .rad.klickbar:hover, .rad.klickbar:active { background: var(--linje); }
+  .rad.klickbar:hover, a.rad:hover { background: var(--hover); }
+  .rad:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+  .nr { width: 22px; text-align: right; font-family: var(--mono); font-size: 12px; color: var(--svag); flex: none; align-self: flex-start; padding-top: 2px; }
+  .rad.topp .nr { color: var(--accent); font-weight: 600; }
+  .mitt { flex: 1; min-width: 0; }
+  .namn { font-weight: 550; font-size: 15px; line-height: 1.3; letter-spacing: -0.01em; }
+  .meta { display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: center; margin-top: 5px; font-size: 12.5px; color: var(--mjuk); }
+  .pris { color: var(--text); font-weight: 500; font-family: var(--mono); font-size: 12px; }
+  .ord { text-decoration: line-through; color: var(--svag); font-family: var(--mono); font-size: 12px; }
+  .chip { display: inline-flex; align-items: center; gap: 5px; font-size: 12px; font-weight: 500; color: var(--mjuk); white-space: nowrap; }
+  .chip::before { content: ""; width: 7px; height: 7px; border-radius: 2px; background: var(--svag); flex: none; }
+  .chip.ica::before { background: var(--ica); } .chip.hemkop::before { background: var(--hemkop); } .chip.lidl::before { background: var(--lidl); }
+  .chip.gymgrossisten::before { background: #e2001a; } .chip.bodystore::before { background: #1d1d1b; }
+  .chip.myprotein::before { background: #00a7e1; } .chip.bodylab::before { background: #f5a300; } .chip.tyngre::before { background: #5b4bdb; }
+  @media (prefers-color-scheme: dark) { .chip.bodystore::before { background: #d9d9d6; } }
+  .info { color: var(--varning); font-size: 12px; }
+  .datum { color: var(--svag); font-size: 12px; }
+  .hoger { text-align: right; flex: none; min-width: 72px; }
+  .stor { font-family: var(--mono); font-size: 20px; font-weight: 600; line-height: 1; letter-spacing: -0.03em; }
+  .rad.topp .stor { color: var(--gron); }
+  .enhet { font-size: 11px; color: var(--mjuk); margin-top: 3px; }
+  .kcal { font-family: var(--mono); font-size: 13px; font-weight: 500; line-height: 1; margin-top: 8px; }
+  .rabatt { display: inline-block; background: var(--gronljus); color: var(--gron); font-family: var(--mono); font-weight: 600;
+    font-size: 13px; padding: 3px 7px; border-radius: 6px; }
+  .nyckel { display: flex; flex-wrap: wrap; gap: 2px 14px; margin-top: 6px; font-size: 11.5px; color: var(--mjuk); }
+  .nyckel b { font-family: var(--mono); font-weight: 500; font-size: 12px; color: var(--text); }
+  .stapel { height: 2px; background: var(--linje); margin-top: 9px; overflow: hidden; max-width: 260px; }
+  .stapel div { height: 100%; background: var(--text); opacity: .75; }
+  .rad.topp .stapel div { background: var(--gron); opacity: 1; }
+  .sokgrid { display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); }
+  .sokkort { background: var(--kort); border: 1px solid var(--linje); border-radius: 14px; overflow: hidden; }
+  .sokkort h3 { margin: 0; padding: 14px 16px 10px; font-size: 13px; font-weight: 600; text-transform: uppercase; letter-spacing: .06em; color: var(--mjuk); border-bottom: 1px solid var(--linje); }
+  .sokkort .lista { border: 0; border-radius: 0; }
+  .kg { font-family: var(--mono); font-weight: 600; font-size: 15px; white-space: nowrap; letter-spacing: -0.02em; }
+  .kg small { font-family: var(--sans); font-weight: 400; font-size: 11px; color: var(--mjuk); }
+  .rad.topp .kg { color: var(--gron); }
+  .verktyg { display: flex; gap: 8px; margin: 14px 0 12px; flex-wrap: wrap; }
+  .verktyg input { flex: 1; min-width: 160px; font: inherit; font-size: 15px; padding: 11px 14px;
+    border-radius: 10px; border: 1px solid var(--linje); background: var(--kort); color: var(--text); }
+  .verktyg input:focus, .kd-butik input:focus, select:focus { outline: 2px solid var(--text); outline-offset: -1px; }
+  .tom, .status { color: var(--mjuk); padding: 22px 16px; font-size: 14px; text-align: center; }
+  .fel { color: var(--varning); font-size: 12px; margin-top: 18px; line-height: 1.6; }
+  .fot { color: var(--svag); font-size: 12px; margin-top: 32px; line-height: 1.6; max-width: 70ch; }
+  .fot a { color: var(--mjuk); }
+  [hidden] { display: none !important; }
+  .kryssrad { display: flex; flex-wrap: wrap; gap: 4px 18px; margin-top: 12px; }
+  .kryss { display: inline-flex; align-items: center; gap: 7px; font-size: 13px; font-weight: 500; color: var(--text); cursor: pointer; user-select: none; }
+  .kryss input { width: 16px; height: 16px; accent-color: var(--text); margin: 0; }
+
+  /* Pulver: nyckeltal i rubriken */
+  .pulver-topp { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1px; background: var(--linje);
+    border: 1px solid var(--linje); border-radius: 14px; overflow: hidden; margin: 18px 0 4px; }
+  .pulver-topp div { background: var(--kort); padding: 14px 16px; }
+  .pulver-topp b { display: block; font-family: var(--mono); font-size: 22px; font-weight: 600; letter-spacing: -0.03em; }
+  .pulver-topp span { font-size: 12px; color: var(--mjuk); }
+  .pulver-topp small { display: block; font-size: 12px; color: var(--mjuk); margin-top: 4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .pil { color: var(--svag); font-size: 14px; flex: none; }
+  a.rad:hover .pil { color: var(--text); }
+
+  /* Innehållsruta */
   .ark { position: fixed; inset: 0; z-index: 50; display: flex; align-items: flex-end; justify-content: center; }
-  .ark-bg { position: absolute; inset: 0; background: rgba(0,0,0,.45); }
-  .ark-panel { position: relative; width: 100%; max-width: 760px; max-height: 88vh; overflow-y: auto; background: var(--bg);
-    border-radius: 20px 20px 0 0; padding: 18px 16px 28px; box-shadow: 0 -4px 24px rgba(0,0,0,.25); }
-  @media (min-width: 761px) { .ark { align-items: center; } .ark-panel { border-radius: 20px; max-height: 80vh; } }
+  .ark-bg { position: absolute; inset: 0; background: rgba(10,10,10,.5); backdrop-filter: blur(2px); }
+  .ark-panel { position: relative; width: 100%; max-width: 780px; max-height: 88vh; overflow-y: auto; background: var(--bg);
+    border-radius: 18px 18px 0 0; padding: 20px 18px 30px; box-shadow: 0 -8px 40px rgba(0,0,0,.25); }
+  @media (min-width: 781px) { .ark { align-items: center; } .ark-panel { border-radius: 18px; max-height: 80vh; } }
   .ark-topp { display: flex; gap: 12px; align-items: flex-start; }
   .ark-topp h2 { margin: 0; flex: 1; font-size: 19px; line-height: 1.3; }
-  .stang { flex: none; border: 0; background: var(--linje); color: var(--text); width: 34px; height: 34px; border-radius: 50%;
-    font-size: 16px; cursor: pointer; }
-  .ark h3 { font-size: 15px; margin: 18px 0 6px; }
-  .ark .kort-ruta { font-size: 14px; line-height: 1.5; }
+  .stang { flex: none; border: 1px solid var(--linje); background: var(--kort); color: var(--text); width: 32px; height: 32px; border-radius: 50%;
+    font-size: 14px; cursor: pointer; }
+  .ark h3 { font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: .06em; color: var(--mjuk); margin: 20px 0 8px; }
+  .ark .kort-ruta { font-size: 14px; line-height: 1.55; }
   .naringstabell { width: 100%; border-collapse: collapse; font-size: 14px; }
   .naringstabell td { padding: 7px 0; border-bottom: 1px solid var(--linje); }
   .naringstabell tr:last-child td { border-bottom: 0; }
-  .naringstabell td:last-child { text-align: right; font-weight: 600; font-variant-numeric: tabular-nums; }
-  .naringstabell tr.mark td { color: var(--gron); }
+  .naringstabell td:last-child { text-align: right; font-family: var(--mono); font-size: 13px; font-weight: 500; }
+  .naringstabell tr.mark td { color: var(--gron); font-weight: 600; }
   .nyckeltal { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 14px; }
-  .nyckeltal div { background: var(--kort); border-radius: 12px; padding: 10px; text-align: center; }
-  .nyckeltal b { display: block; font-size: 18px; color: var(--gron); }
+  .nyckeltal div { background: var(--kort); border: 1px solid var(--linje); border-radius: 12px; padding: 12px 10px; text-align: center; }
+  .nyckeltal b { display: block; font-family: var(--mono); font-size: 18px; font-weight: 600; }
   .nyckeltal span { font-size: 11px; color: var(--mjuk); }
-  .ark .kalla { color: var(--svag); font-size: 12px; margin-top: 16px; }
+  .ark .kalla { color: var(--svag); font-size: 12px; margin-top: 18px; }
   .ark .kalla a { color: var(--mjuk); }
-  .nr { width: 20px; text-align: center; font-weight: 700; color: var(--svag); font-size: 14px; flex: none; }
-  .rad.topp .nr { color: var(--gron); }
-  .mitt { flex: 1; min-width: 0; }
-  .namn { font-weight: 600; font-size: 15px; line-height: 1.3; }
-  .meta { display: flex; flex-wrap: wrap; gap: 5px 7px; align-items: center; margin-top: 5px;
-    font-size: 13px; color: var(--mjuk); }
-  .pris { color: var(--text); font-weight: 600; }
-  .ord { text-decoration: line-through; color: var(--svag); }
-  .chip { color: #fff; font-size: 10.5px; font-weight: 700; padding: 2px 6px; border-radius: 5px; white-space: nowrap; }
-  .chip.ica { background: var(--ica); } .chip.hemkop { background: var(--hemkop); } .chip.lidl { background: var(--lidl); }
-  .info { color: var(--varning); font-size: 12px; }
-  .datum { color: var(--svag); font-size: 12px; }
-  .hoger { text-align: right; flex: none; min-width: 64px; }
-  .stor { font-size: 22px; font-weight: 800; line-height: 1; color: var(--gron); }
-  .vego .stor { color: var(--vego); }
-  .enhet { font-size: 11px; color: var(--mjuk); margin-top: 3px; }
-  .kcal { font-size: 15px; font-weight: 700; line-height: 1; color: var(--text); margin-top: 7px; }
-  .rabatt { display: inline-block; background: var(--gronljus); color: var(--gron); font-weight: 800;
-    font-size: 15px; padding: 5px 8px; border-radius: 9px; }
-  .stapel { height: 4px; border-radius: 2px; background: var(--linje); margin-top: 8px; overflow: hidden; }
-  .stapel div { height: 100%; background: var(--gron); border-radius: 2px; }
-  .vego .stapel div { background: var(--vego); }
-  .sokgrid { display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); }
-  .sokkort h3 { margin: 0; padding: 12px 14px 4px; font-size: 16px; }
-  .sokkort .lista { border-radius: 0 0 16px 16px; }
-  .sokkort { background: var(--kort); border-radius: 16px; overflow: hidden; }
-  .kg { font-weight: 800; font-size: 16px; white-space: nowrap; }
-  .kg small { font-weight: 500; font-size: 11px; color: var(--mjuk); }
-  .rad.topp .kg { color: var(--gron); }
-  .verktyg { display: flex; gap: 8px; margin: 12px 0 10px; flex-wrap: wrap; }
-  .verktyg input { flex: 1; min-width: 160px; font: inherit; font-size: 15px; padding: 9px 12px;
-    border-radius: 10px; border: 1px solid var(--linje); background: var(--kort); color: var(--text); }
-  .kedjor { display: flex; gap: 6px; flex-wrap: wrap; }
-  .kedjor button { font: inherit; font-size: 13px; font-weight: 600; padding: 7px 12px; border-radius: 999px;
-    border: 1px solid var(--linje); background: var(--kort); color: var(--text); cursor: pointer; }
-  .kedjor button.aktiv { background: var(--text); color: var(--bg); border-color: var(--text); }
-  .tom, .status { color: var(--mjuk); padding: 18px 14px; font-size: 14px; text-align: center; }
-  .fel { color: var(--varning); font-size: 12px; margin-top: 18px; }
-  .fot { color: var(--svag); font-size: 11.5px; margin-top: 26px; line-height: 1.5; }
-  [hidden] { display: none !important; }
-  header { flex-wrap: wrap; }
-  h1 { white-space: nowrap; }
-  @media (max-width: 480px) {
-    .seg[role=tablist] button { display: flex; flex-direction: column; align-items: center; gap: 1px; font-size: 12.5px; padding: 7px 2px; white-space: nowrap; }
-    .seg[role=tablist] button .ik { font-size: 17px; line-height: 1.1; }
-  }
-  .chip:not(.ica):not(.hemkop):not(.lidl) { background: var(--mjuk); }
-  .kort-ruta { background: var(--kort); border-radius: 16px; padding: 14px; }
-  .knapp { font: inherit; font-size: 15px; font-weight: 700; padding: 10px 16px; border-radius: 10px; border: 0;
-    background: var(--gron); color: #fff; cursor: pointer; }
-  .knapp.sekundar { background: var(--linje); color: var(--text); }
+
+  /* Kortdatum */
+  .kort-ruta { background: var(--kort); border: 1px solid var(--linje); border-radius: 14px; padding: 16px; }
+  .knapp { font: inherit; font-size: 14.5px; font-weight: 600; padding: 10px 16px; border-radius: 10px; border: 0;
+    background: var(--text); color: var(--bg); cursor: pointer; }
+  .knapp.sekundar { background: var(--kort); color: var(--text); border: 1px solid var(--linje); }
   .knapp:disabled { opacity: .5; cursor: default; }
   .visa-fler { display: block; width: 100%; margin-top: 10px; }
-  .fota { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; padding: 18px;
-    border-radius: 14px; background: var(--gron); color: #fff; font-size: 19px; font-weight: 800; cursor: pointer; }
+  .lista + .visa-fler, .lista .visa-fler { border-radius: 0; border: 0; border-top: 1px solid var(--linje); margin: 0; }
+  .fota { position: relative; display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; padding: 16px;
+    border-radius: 12px; background: var(--text); color: var(--bg); font-size: 16px; font-weight: 600; cursor: pointer; }
   .fota-rad { display: flex; gap: 8px; }
   .fota-rad .fota { flex: 1; }
-  .fota.sekundar { background: var(--linje); color: var(--text); }
+  .fota.sekundar { background: var(--kort); color: var(--text); border: 1px solid var(--linje); }
   .fota input { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
   .fota.upptagen, .fota-rad.upptagen { opacity: .6; pointer-events: none; }
   .kd-butik { display: flex; gap: 8px; margin-top: 10px; flex-wrap: wrap; }
@@ -132,54 +172,72 @@
     background: var(--kort); color: var(--text); }
   .kd-status { color: var(--mjuk); font-size: 14px; margin-top: 10px; }
   .kd-fel { color: var(--varning); font-size: 13px; margin-top: 6px; }
-  .redigera { background: var(--kort); border-radius: 16px; padding: 12px 14px; margin-bottom: 10px; }
+  .redigera { background: var(--kort); border: 1px solid var(--linje); border-radius: 14px; padding: 12px 14px; margin-bottom: 10px; }
   .redigera .topprad { display: flex; gap: 8px; align-items: center; }
   .redigera .topprad input { flex: 1; font-weight: 600; }
   .redigera input, .redigera select { font: inherit; font-size: 14px; padding: 7px 9px; border-radius: 8px;
     border: 1px solid var(--linje); background: var(--bg); color: var(--text); width: 100%; min-width: 0; }
   .falt { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 8px; }
   .falt label { font-size: 11px; color: var(--mjuk); display: flex; flex-direction: column; gap: 3px; }
-  .ta-bort { flex: none; border: 0; background: var(--linje); color: var(--text); width: 34px; height: 34px;
-    border-radius: 9px; font-size: 16px; cursor: pointer; }
+  .ta-bort { flex: none; border: 1px solid var(--linje); background: var(--bg); color: var(--text); width: 34px; height: 34px;
+    border-radius: 9px; font-size: 14px; cursor: pointer; }
   .kd-knappar { display: flex; gap: 8px; }
   .kd-knappar .knapp { flex: 1; }
-  .radera { border: 0; background: transparent; color: var(--svag); font-size: 15px; cursor: pointer; padding: 4px 2px 0; }
-  .radera:hover { color: var(--varning); }
+  .radera { border: 0; background: transparent; color: var(--svag); font: inherit; font-size: 12px; cursor: pointer; padding: 6px 0 0; }
+  .radera:hover { color: var(--accent); }
   .insikt { display: flex; justify-content: space-between; gap: 12px; }
-  .fot a { color: var(--mjuk); }
-  @media (max-width: 420px) { .falt { grid-template-columns: repeat(2, minmax(0, 1fr)); } .seg button { font-size: 13.5px; padding: 9px 3px; } }
+
+  @media (max-width: 480px) {
+    header { padding-top: 20px; }
+    h1 { font-size: 22px; }
+    .seg[role=tablist] { gap: 18px; }
+    .seg[role=tablist] button { font-size: 14.5px; }
+    .rad { padding: 12px 14px; gap: 10px; }
+    .nr { width: 16px; }
+    .pulver-topp { grid-template-columns: 1fr 1fr; }
+    .seg.liten, .kedjor { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-left: -16px; margin-right: -16px; padding: 0 16px; }
+    .seg.liten::-webkit-scrollbar, .kedjor::-webkit-scrollbar { display: none; }
+    .seg.liten button, .kedjor button { flex: none; }
+    select { font-size: 12.5px; padding: 5px 26px 5px 9px; }
+    .pulver-topp div:last-child { display: none; }
+  }
+  @media (max-width: 420px) { .falt { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   @media (max-width: 360px) { .sokgrid { grid-template-columns: 1fr; } }
 </style>
 </head>
 <body>
 <div class="wrap">
   <header>
-    <div>
-      <h1>🛒 AlbanskMat</h1>
-      <div class="uppd" id="uppd">Laddar…</div>
+    <div class="marke">
+      <svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="var(--accent)"/><path d="M8 23V9h3.2l4.8 7.4L20.8 9H24v14h-3.3v-8.4L16 21.6l-4.7-7V23z" fill="#fff"/></svg>
+      <div>
+        <h1>Matjakt <span>för Albanobor</span></h1>
+        <div class="uppd" id="uppd">Laddar…</div>
+      </div>
     </div>
     <select id="datumval" aria-label="Välj dag" hidden></select>
   </header>
 
   <div class="flikar">
-    <div class="seg" role="tablist">
-      <button data-flik="protein" class="aktiv"><span class="ik">🍽</span> Vardagsmat</button>
-      <button data-flik="deals"><span class="ik">🔥</span> Bra deals</button>
-      <button data-flik="sok"><span class="ik">🔍</span> Sök</button>
-      <button data-flik="kortdatum"><span class="ik">📸</span> Kortdatum</button>
-    </div>
+    <nav class="seg" role="tablist">
+      <button data-flik="protein" class="aktiv">Vardagsmat</button>
+      <button data-flik="pulver">Proteinpulver<span class="ny">NY</span></button>
+      <button data-flik="deals">Bevakat</button>
+      <button data-flik="sok">Sök</button>
+      <button data-flik="kortdatum">Kortdatum</button>
+    </nav>
   </div>
 
   <div id="status" class="status" hidden></div>
 
   <section id="flik-protein">
-    <div class="seg liten" id="proteintyp" style="margin-top:6px">
-      <button data-typ="hel" class="aktiv">🥩 Riktigt kött</button>
-      <button data-typ="vego">🌱 Vegetariskt</button>
-      <button data-typ="carbs">🍚 Carbs</button>
+    <div class="seg liten" id="proteintyp">
+      <button data-typ="hel" class="aktiv">Riktigt kött</button>
+      <button data-typ="vego">Vegetariskt</button>
+      <button data-typ="carbs">Kolhydrater</button>
     </div>
     <div class="kryssrad" id="kryss-hel">
-      <label class="kryss"><input type="checkbox" id="svensk-kyckling"> Kyckling från Sverige</label>
+      <label class="kryss"><input type="checkbox" id="svensk-kyckling"> Bara svensk kyckling</label>
       <label class="kryss" title="Minst 60 % av kalorierna kommer från protein (minst 0,15 g protein per kcal)"><input type="checkbox" id="magert"> Högt protein, låg kcal</label>
     </div>
     <h2 id="prot-rubrik">Riktigt kött – protein per krona</h2>
@@ -187,8 +245,25 @@
     <div id="protein-lista"></div>
   </section>
 
+  <section id="flik-pulver" hidden>
+    <div class="seg liten" id="pulvertyp">
+      <button data-ptyp="alla" class="aktiv">Alla</button>
+      <button data-ptyp="vassle">Vassle</button>
+      <button data-ptyp="isolat">Isolat</button>
+      <button data-ptyp="kasein">Kasein</button>
+      <button data-ptyp="vego">Veganskt</button>
+      <button data-ptyp="clear">Clear</button>
+    </div>
+    <div class="kedjor" id="pulverbutik"></div>
+    <div class="pulver-topp" id="pulver-topp"></div>
+    <h2 id="pulver-rubrik">Proteinpulver – protein per krona</h2>
+    <p class="forkl" id="pulver-forkl"></p>
+    <div id="pulver-lista" class="lista"></div>
+    <p class="fot">Proteinhalten är läst från näringstabellen på varje produktsida (per 100 g pulver, median om smakerna skiljer sig). Priset är butikens nätpris den dagen, utan frakt och utan rabattkoder. Varor som säljs i flera smaker till samma pris visas en gång.</p>
+  </section>
+
   <section id="flik-deals" hidden>
-    <h2>🔎 Mina sökningar</h2>
+    <h2>Mina sökningar</h2>
     <p class="forkl">Billigaste kilopriset i hela sortimentet och bland erbjudandena.</p>
     <div class="sokgrid" id="sok"></div>
   </section>
@@ -201,8 +276,8 @@
   </section>
 
   <section id="flik-kortdatum" hidden>
-    <div id="kd-las" class="kort-ruta" hidden>
-      <h2 style="margin-top:6px">🔒 Kortdatum är låst</h2>
+    <div id="kd-las" class="kort-ruta" hidden style="margin-top:22px">
+      <h2 style="margin-top:0">Kortdatum är låst</h2>
       <p class="forkl">Skriv lösenordet för att logga och se dina fynd.</p>
       <form id="kd-las-form" class="verktyg">
         <input id="kd-losen" type="password" placeholder="Lösenord" autocomplete="current-password">
@@ -212,17 +287,17 @@
     </div>
 
     <div id="kd-innehall" hidden>
-      <h2>Fota &amp; logga</h2>
+      <h2>Fota och logga</h2>
       <p class="forkl">Fota direkt eller välj en bild du redan tagit av kortdatumetiketter, hyllkanter eller skyltar. Bilden sparas inte – bara varorna.</p>
       <div class="kort-ruta">
         <div class="fota-rad">
           <label class="fota">
             <input id="kd-fil" type="file" accept="image/*" capture="environment" multiple>
-            <span>📸 Fota</span>
+            <span>Fota</span>
           </label>
           <label class="fota sekundar">
             <input id="kd-bild" type="file" accept="image/*" multiple>
-            <span>🖼 Välj bild</span>
+            <span>Välj bild</span>
           </label>
         </div>
         <div class="kd-butik">
@@ -268,7 +343,7 @@
   </div>
 
   <div id="fel" class="fel"></div>
-  <div class="fot">ICA Nära Roslagstull · ICA Supermarket Vanadis · Hemköp Birger Jarlsgatan · Hemköp Matglädjen · Lidl Sveavägen.
+  <div class="fot" id="mat-fot">ICA Nära Roslagstull · ICA Supermarket Vanadis · Hemköp Birger Jarlsgatan · Hemköp Matglädjen · Lidl Sveavägen.
     Protein och kcal kommer från varans näringsdeklaration hos Hemköp och ICA Handla. Värden märkta ≈ är uppskattade från typiska värden (Lidl och ICA:s butikserbjudanden visar ingen näringsdeklaration). Tryck på en vara för att se innehållsförteckning och näringsvärden. Sökningarna använder e-handelspriser, som kan skilja sig lite från butiken.</div>
 </div>
 
@@ -377,7 +452,7 @@ function lidlKvittoSomPoster() {
     if (naringCache) naringCache[k] = [f.protein, f.kcal, { b: "100 g", u: f.ursprung || null, kalla: f.kalla,
       t: [["Energi", f.kcal + " kcal"], ["Fett", String(f.fett).replace(".", ",") + " g"], ["Protein", String(f.protein).replace(".", ",") + " g"]] }];
     const x = { v: f.namn, e: kr(f.pris) + (f.perkg ? "/kg" : ""), p: f.pris, o: null, r: 0, kg, b: lidlKvitto.butik,
-      g: "", i: ["🧾 Kvittopris " + datumKort(f.datum), f.lidlplus ? "Lidl Plus " + kr(f.lidlplus) + (f.perkg ? "/kg" : "") : "", f.info || "", f.vikt_antagen ? "vikt antagen" : ""].filter(Boolean).join(" · "),
+      g: "", i: ["Kvittopris " + datumKort(f.datum), f.lidlplus ? "Lidl Plus " + kr(f.lidlplus) + (f.perkg ? "/kg" : "") : "", f.info || "", f.vikt_antagen ? "vikt antagen" : ""].filter(Boolean).join(" · "),
       pk: Math.round(f.protein * 1000 / kg) / 100, a: f.a, kk: Math.round(f.kcal * 10 / kg), u: null, n: f.etikett ? 1 : null, k, ur: f.ursprung || null, lk: f };
     x.c = KOLH.test(x.v) ? 1 : null;
     return x;
@@ -393,7 +468,7 @@ function kortdatumSomPoster() {
     const vikt = (() => { const m = String(f.mangd || "").toLowerCase().replace(",", ".").match(/(\d+(?:\.\d+)?)\s*(kg|g|l|dl|cl|ml)\b/); if (!m) return null; return +m[1] * { kg: 1, l: 1, g: .001, ml: .001, cl: .01, dl: .1 }[m[2]]; })();
     const kg = f.kr_per_kg || (f.pris && vikt ? f.pris / vikt : null);
     const x = { v: namn, e: kr(f.pris) + (f.typ === "kortdatum" ? " · kortdatum" : ""), p: f.pris, o: f.ordinarie_pris, r: f.rabatt_procent || 0, kg,
-      b: f.butik, g: f.bast_fore || "", i: "📸 " + (f.typ === "kortdatum" ? "Kortdatum" : f.typ === "erbjudande" ? "Erbjudande" : "Hyllpris") + ", loggad " + sedan(f.tidpunkt),
+      b: f.butik, g: f.bast_fore || "", i: (f.typ === "kortdatum" ? "Kortdatum" : f.typ === "erbjudande" ? "Erbjudande" : "Hyllpris") + ", loggad " + sedan(f.tidpunkt),
       pk: f.protein_per_100g && kg ? Math.round(f.protein_per_100g * 1000 / kg) / 100 : null, a: f.animaliskt, kk: null, u: null, n: null, k: "kd:" + f.id, kd: f };
     x.c = KOLH.test(x.v) ? 1 : null;
     return x;
@@ -425,9 +500,9 @@ function render() {
     ${radStart(x, i < 3 ? "topp" : "")}
       <div class="nr">${i + 1}</div>
       <div class="mitt"><div class="namn">${esc(x.v)}</div>${meta(x)}
+        <div class="nyckel"><span><b>${kr(x.kg).replace(" kr", "")}</b> kr/kg</span></div>
         <div class="stapel"><div style="width:${Math.max(4, Math.round(100 * x.kk / bast))}%"></div></div></div>
-      <div class="hoger"><div class="stor">${ungefar(x)}${x.kk}</div><div class="enhet">kcal/kr</div>
-        <div class="kcal">${kr(x.kg).replace(" kr", "")}</div><div class="enhet">kr/kg</div></div>
+      <div class="hoger"><div class="stor">${ungefar(x)}${x.kk}</div><div class="enhet">kcal/kr</div></div>
     ${radSlut(x)}`).join("") + flerKnapp(lista.length, allaCarbs) : `<div class="tom">Inga kolhydrater i den här skanningen än.</div>`;
   } else {
     const prot = d.poster.filter(x => x.pk && (typ === "hel" ? arHel(x) && kycklingOk(x) && magertOk(x) : arVego(x)))
@@ -438,11 +513,9 @@ function render() {
     ${radStart(x, i < 3 ? "topp" : "")}
       <div class="nr">${i + 1}</div>
       <div class="mitt"><div class="namn">${esc(x.v)}</div>${meta(x)}
+        <div class="nyckel">${x.kg ? `<span><b>${kr(x.kg).replace(" kr", "")}</b> kr/kg</span>` : ""}${x.kk ? `<span><b>${ungefar(x)}${x.kk}</b> kcal/kr</span>` : ""}<span><b>${kr(100 / x.pk).replace(" kr", "")}</b> kr/100 g protein</span></div>
         <div class="stapel"><div style="width:${Math.max(4, Math.round(100 * x.pk / bast))}%"></div></div></div>
-      <div class="hoger"><div class="stor">${ungefar(x)}${x.pk.toFixed(1)}</div><div class="enhet">g protein/kr</div>
-        ${x.kk ? `<div class="kcal">${ungefar(x)}${x.kk}</div><div class="enhet">kcal/kr</div>` : ""}
-        ${x.kg ? `<div class="kcal">${kr(x.kg).replace(" kr", "")}</div><div class="enhet">kr/kg</div>` : ""}
-        <div class="enhet">${kr(100 / x.pk)}/100 g protein</div></div>
+      <div class="hoger"><div class="stor">${ungefar(x)}${x.pk.toFixed(1).replace(".", ",")}</div><div class="enhet">g protein/kr</div></div>
     ${radSlut(x)}`).join("") + flerKnapp(prot.length, allaProt) : `<div class="tom">Inga proteinvaror den här dagen.</div>`;
   }
 
@@ -481,7 +554,7 @@ function render() {
       ${radSlut(x)}`).join("") : `<div class="tom">Inga träffar på "${esc($("sokruta").value)}".</div>`;
   }
 
-  $("fel").innerHTML = d.fel.length ? "⚠ " + d.fel.map(esc).join("<br>⚠ ") : "";
+  $("fel").innerHTML = d.fel.length ? "Saknas i skanningen: " + d.fel.map(esc).join(" · ") : "";
   const s = scans.find(s => s.id === valt);
   $("uppd").textContent = `Scan ${formatera(s.id)}${d.tid ? " kl " + d.tid : ""}`;
 }
@@ -493,16 +566,19 @@ function formatera(id) {
 }
 
 function visaFlik(f) {
-  flik = ["deals", "sok", "kortdatum"].includes(f) ? f : "protein";
+  flik = ["pulver", "deals", "sok", "kortdatum"].includes(f) ? f : "protein";
   document.querySelectorAll(".seg[role=tablist] button").forEach(b => b.classList.toggle("aktiv", b.dataset.flik === flik));
   $("flik-protein").hidden = flik !== "protein";
+  $("flik-pulver").hidden = flik !== "pulver";
   $("flik-deals").hidden = flik !== "deals";
   $("flik-kortdatum").hidden = flik !== "kortdatum";
   $("flik-sok").hidden = flik !== "sok";
   if (flik === "sok") setTimeout(() => $("sokruta").focus(), 50);
-  const kd = flik === "kortdatum";
-  $("datumval").style.display = kd ? "none" : "";
-  $("fel").hidden = kd;
+  const kd = flik === "kortdatum", pulverFlik = flik === "pulver";
+  $("datumval").style.display = kd || pulverFlik ? "none" : "";
+  $("fel").hidden = kd || pulverFlik;
+  $("mat-fot").hidden = kd || pulverFlik;
+  if (pulverFlik) renderPulver();
   if (kd) kortdatumStart();
 }
 
@@ -627,7 +703,7 @@ async function kortdatumStart() {
   $("kd-las").hidden = true; $("kd-innehall").hidden = false;
   if (kdStartad) return;
   kdStartad = true;
-  try { await hamtaFynd(); } catch (e) { kdStartad = false; if (e.message !== "låst") kdStatus("⚠ " + e.message); }
+  try { await hamtaFynd(); } catch (e) { kdStartad = false; if (e.message !== "låst") kdStatus(e.message); }
 }
 $("kd-las-form").onsubmit = async e => {
   e.preventDefault();
@@ -681,7 +757,7 @@ $("kd-fil").onchange = $("kd-bild").onchange = async e => {
     } catch (err) { if (err.message === "låst") { knapp.classList.remove("upptagen"); return; } fel.push(err.message); }
   }
   knapp.classList.remove("upptagen");
-  kdStatus(hittade ? `Hittade ${hittade} ${hittade === 1 ? "vara" : "varor"}.` + (fel.length ? " ⚠ " + fel.join(" ") : "")
+  kdStatus(hittade ? `Hittade ${hittade} ${hittade === 1 ? "vara" : "varor"}.` + (fel.length ? " Obs: " + fel.join(" ") : "")
                    : "Hittade inga varor i bilden. Prova att fota närmare och rakt framifrån." + (fel.length ? " (" + fel.join(" ") + ")" : ""));
   visaUtkast();
 };
@@ -721,7 +797,7 @@ $("kd-spara").onclick = async () => {
     lagra.set("kd-butik", butik);
     kdUtkast = []; visaUtkast(); kdStatus(`Sparade ${r.sparade} ${r.sparade === 1 ? "vara" : "varor"} från ${butik}.`);
     await hamtaFynd();
-  } catch (err) { if (err.message !== "låst") kdStatus("⚠ " + err.message); }
+  } catch (err) { if (err.message !== "låst") kdStatus(err.message); }
   finally { $("kd-spara").disabled = false; }
 };
 
@@ -748,7 +824,7 @@ function visaFynd() {
     return `<div class="rad">
       <div class="mitt"><div class="namn">${namn}</div>${meta}</div>
       <div class="hoger">${x.rabatt_procent ? `<span class="rabatt">-${x.rabatt_procent}%</span>` : ""}
-        <div><button class="radera" data-radera="${x.id}" aria-label="Radera">🗑</button></div></div>
+        <div><button class="radera" data-radera="${x.id}" aria-label="Radera">Radera</button></div></div>
     </div>`;
   }).join("") : `<div class="tom">Inget loggat än. Fota din första kortdatumvara!</div>`;
 
@@ -779,6 +855,63 @@ $("kd-lista").onclick = async e => {
   catch (err) { if (err.message !== "låst") alert(err.message); }
 };
 
+// ---------- Proteinpulver (data/proteinpulver.json, skannas dagligen från nätbutikerna) ----------
+let pulver = null, pulverTyp = "alla", pulverAntal = 40;
+const pulverAv = new Set(); // butiker som är bortvalda
+const PULVER_TYP = { alla: "Proteinpulver", vassle: "Vassleprotein", isolat: "Vassleisolat", kasein: "Kasein", vego: "Veganskt protein", clear: "Clear whey" };
+const butikKlass = b => String(b).toLowerCase().replace(/[^a-z]/g, "");
+const gram = g => g >= 1000 ? String(+(g / 1000).toFixed(2)).replace(".", ",") + " kg" : g + " g";
+const krHel = x => Math.round(x).toLocaleString("sv-SE") + " kr";
+
+function renderPulver() {
+  if (!pulver) { $("pulver-lista").innerHTML = `<div class="tom">Proteinpulvret har inte skannats än – första skanningen kommer i morgon bitti.</div>`; return; }
+  const butiker = [...new Set(pulver.varor.map(x => x.b))].sort();
+  $("pulverbutik").innerHTML = butiker.map(b => `<button data-pbutik="${esc(b)}" class="${pulverAv.has(b) ? "av" : ""}"><span class="chip ${butikKlass(b)}"></span>${esc(b)}</button>`).join("");
+  // Samma vara i flera smaker till samma pris visas en gång (bästa smaken), med antal smaker.
+  const grupper = new Map();
+  for (const x of pulver.varor) {
+    if (pulverAv.has(x.b) || (pulverTyp !== "alla" && x.t !== pulverTyp)) continue;
+    const k = [x.b, x.m, x.t, x.g, x.p, x.v.split(/\s+/)[0]].join("|");
+    const g = grupper.get(k);
+    if (!g) grupper.set(k, { ...x, smaker: 1 }); else { g.smaker++; if (x.gpk > g.gpk) Object.assign(g, x, { smaker: g.smaker }); }
+  }
+  const lista = [...grupper.values()].sort((a, b) => b.gpk - a.gpk);
+  const bast = lista[0]?.gpk || 1;
+  $("pulver-rubrik").textContent = PULVER_TYP[pulverTyp] + " – protein per krona";
+  $("pulver-forkl").textContent = `${lista.length} pulver från ${butiker.length - pulverAv.size} nätbutiker, skannade ${formatera(pulver.datum)}${pulver.tid ? " kl " + pulver.tid : ""}. Högst upp = mest protein för pengarna.`;
+  const billigastKg = lista.slice().sort((a, b) => a.kg - b.kg)[0];
+  $("pulver-topp").innerHTML = lista.length ? `
+    <div><b>${lista[0].gpk.toFixed(2).replace(".", ",")}</b><span>g protein/kr, bäst</span><small>${esc(lista[0].v)}</small></div>
+    <div><b>${kr(100 / lista[0].gpk).replace(" kr", "")}</b><span>kr per 100 g protein</span><small>${esc(lista[0].b)}</small></div>
+    <div><b>${krHel(billigastKg.kg)}</b><span>lägsta kilopris</span><small>${esc(billigastKg.v)}</small></div>` : "";
+  const visas = lista.slice(0, pulverAntal);
+  $("pulver-lista").innerHTML = visas.length ? visas.map((x, i) => `
+    <a class="rad ${i < 3 ? "topp" : ""}" href="${esc(x.u)}" target="_blank" rel="noopener">
+      <div class="nr">${i + 1}</div>
+      <div class="mitt"><div class="namn">${esc(x.v)}</div>
+        <div class="meta"><span class="chip ${butikKlass(x.b)}">${esc(x.b)}</span>${x.m && x.m.toLowerCase() !== x.b.toLowerCase() ? `<span>${esc(x.m)}</span>` : ""}
+          <span class="pris">${krHel(x.p)}</span>${x.o && x.o > x.p ? `<span class="ord">${krHel(x.o)}</span>` : ""}
+          ${x.smaker > 1 ? `<span class="datum">${x.smaker} smaker</span>` : ""}${x.gammal ? `<span class="info">pris från ${esc(x.gammal)}</span>` : ""}</div>
+        <div class="nyckel"><span><b>${gram(x.g)}</b></span><span><b>${String(x.pr).replace(".", ",")} %</b> protein</span><span><b>${krHel(x.kg).replace(" kr", "")}</b> kr/kg</span></div>
+        <div class="stapel"><div style="width:${Math.max(4, Math.round(100 * x.gpk / bast))}%"></div></div></div>
+      <div class="hoger"><div class="stor">${x.gpk.toFixed(2).replace(".", ",")}</div><div class="enhet">g protein/kr</div></div>
+      <span class="pil" aria-hidden="true">↗</span>
+    </a>`).join("") + (lista.length > visas.length ? `<button class="knapp sekundar visa-fler" id="visa-fler-pulver">Visa fler (${lista.length - visas.length} till)</button>` : "")
+    : `<div class="tom">Inget pulver matchar filtret.</div>`;
+}
+document.querySelectorAll("#pulvertyp button").forEach(b => b.onclick = () => {
+  pulverTyp = b.dataset.ptyp; pulverAntal = 40;
+  document.querySelectorAll("#pulvertyp button").forEach(x => x.classList.toggle("aktiv", x === b));
+  renderPulver();
+});
+$("pulverbutik").onclick = e => {
+  const b = e.target.closest("[data-pbutik]"); if (!b) return;
+  const namn = b.dataset.pbutik;
+  pulverAv.has(namn) ? pulverAv.delete(namn) : pulverAv.add(namn);
+  pulverAntal = 40; renderPulver();
+};
+document.addEventListener("click", e => { if (e.target.id === "visa-fler-pulver") { pulverAntal += 40; renderPulver(); } });
+
 // Data: molnskanningen (ica, hemkop, lidl) i data/senaste.json + data/historik/,
 // ICA Handla från Macen i data/icaonline.json.
 // Datan uppdateras dagligen i GitHub-repot. På andra adresser (t.ex. albanskmat.pages.dev) hämtas den därifrån.
@@ -797,7 +930,8 @@ async function laddaDag(id) {
 
 (async () => {
   let nar;
-  [senaste, icaonline, nar, lidlKvitto] = await Promise.all([hamta("data/senaste.json"), hamta("data/icaonline.json"), hamta("data/naring.json"), hamta("data/lidl-kvitto.json")]);
+  [senaste, icaonline, nar, lidlKvitto, pulver] = await Promise.all([hamta("data/senaste.json"), hamta("data/icaonline.json"), hamta("data/naring.json"), hamta("data/lidl-kvitto.json"), hamta("data/proteinpulver.json")]);
+  if (flik === "pulver") renderPulver();
   naringCache = nar || {};
   let dagar = await hamta("data/historik/index.json");
   if (!Array.isArray(dagar)) dagar = [];
